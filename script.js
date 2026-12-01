@@ -22,8 +22,9 @@ function growGarden(chapter){
  // По два цветка за главу, и остальные — к финалу.
  flowers.forEach((flower,i)=>{if(i<completedGardenStages.size*2)flower.classList.add('awake')});
  document.body.style.setProperty('--garden-life',Math.min(completedGardenStages.size/5,1));
+ document.querySelectorAll('.mobile-bloom').forEach((flower,i)=>flower.classList.toggle('awake',i<completedGardenStages.size));
 }
-function bloomFinal(){document.querySelectorAll('.garden-bloom').forEach(flower=>flower.classList.add('awake'));document.body.style.setProperty('--garden-life','1')}
+function bloomFinal(){document.querySelectorAll('.mobile-bloom').forEach(flower=>flower.classList.add('awake'));document.querySelectorAll('.garden-bloom').forEach(flower=>flower.classList.add('awake'));document.body.style.setProperty('--garden-life','1')}
 function advanceScene(){stage++;seen=new Set();render();scene.classList.remove('enter');void scene.offsetWidth;scene.classList.add('enter');const title=document.querySelector('#title');title.setAttribute('tabindex','-1');title.focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'});}
 bloomContinue.addEventListener('click',()=>{bloomScene.close();advanceScene()});
 bloomScene.addEventListener('cancel',e=>{e.preventDefault();bloomScene.close();advanceScene()});
