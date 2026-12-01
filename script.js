@@ -44,7 +44,7 @@ function render(){
  scene.innerHTML=`<p class="overline">${escapeHTML(c.label)}</p><h1 id="title">${escapeHTML(c.title)}</h1><p class="hint">${escapeHTML(c.hint)}</p><div class="visual">${objects}</div><div class="bottom"><p class="status" aria-live="polite">${c.kind==='choice'?'Выбери один огонёк':`Открыто 0 из ${c.items.length}`}</p><button class="button" data-next disabled>Дальше <span>→</span></button></div>`;
 }
 scene.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
- if(b.hasAttribute('data-next')){if(b.disabled||stage>=6)return;if(stage===0){advanceScene();return}growGarden(stage);bloomScene.showModal();bloomContinue.focus({preventScroll:true});return}
+ if(b.hasAttribute('data-next')){if(b.disabled||stage>=6)return;if(stage===0){advanceScene();return}growGarden(stage);if(stage===1){bloomScene.showModal();bloomContinue.focus({preventScroll:true})}else{advanceScene()}return}
  if(b.hasAttribute('data-item')){const c=text.chapters[stage-1],i=Number(b.dataset.item);seen.add(i);b.classList.add('opened');b.setAttribute('aria-pressed','true');scene.querySelector('.status').textContent=c.kind==='choice'?'Выбор сделан':`Открыто ${seen.size} из ${c.items.length}`;scene.querySelector('[data-next]').disabled=c.kind==='choice'?false:seen.size<c.items.length;origin=b;message.textContent=c.items[i];dialog.dataset.kind=c.kind;dialog.dataset.variant=String(i);dialog.showModal();document.body.classList.add('message-open');close.focus({preventScroll:true});return}
  if(b.hasAttribute('data-celebrate')){scene.querySelector('.final-wish').textContent=text.wish;b.classList.add('opened');celebrate()}
 });

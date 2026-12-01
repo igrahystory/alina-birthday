@@ -43,3 +43,16 @@ dialog.closing .dialog-inner p{animation:words-away .4s ease both}dialog.closing
  main{min-width:0}.scene{min-width:0;overflow-wrap:anywhere}.scene h1,.description,.hint,.gift-line,.status{max-width:100%;overflow-wrap:anywhere}.status{height:auto;min-height:22px}.choices,.letters{min-width:0}.choice{min-width:0;overflow-wrap:anywhere}.envelope{min-width:0}.dialog-inner p,.bloom-stage p,.bloom-stage h2{overflow-wrap:anywhere}.button{max-width:100%;white-space:normal;line-height:1.35}.button span{display:inline-block}.visual{max-width:100%}
 }
 @media(prefers-reduced-motion:reduce){.mobile-bloom,.mobile-bloom *{transition:none!important;animation:none!important}}
+
+/* Раскрытие и свет остаются в саду после перехода. */
+@media(max-width:600px){
+ .mobile-halo{fill:url(#mobile-glow);opacity:.16;transform-box:fill-box;transform-origin:center;transition:opacity 1.4s,transform 1.4s}
+ .mobile-bloom.awake .mobile-halo{opacity:.7;transform:scale(1.5);animation:garden-glow 4s ease-in-out infinite alternate}
+ .mobile-bloom>use{transform-box:fill-box;transform-origin:center;transition:transform 1.5s ease,filter 1.5s ease}
+ .mobile-bloom.awake>use{transform:scale(1.18);filter:brightness(1.3)}
+ .mobile-bloom .mobile-left,.mobile-bloom .mobile-right{transform-box:view-box;transform-origin:0 15px}
+ .mobile-bloom.awake .mobile-left{transform:rotate(-52deg) translate(-12px,4px)}
+ .mobile-bloom.awake .mobile-right{transform:rotate(52deg) translate(12px,4px)}
+}
+@keyframes garden-glow{from{opacity:.48}to{opacity:.8}}
+@media(prefers-reduced-motion:reduce){.mobile-bloom,.mobile-bloom *{animation:none!important;transition:none!important}}
