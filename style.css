@@ -36,3 +36,10 @@ dialog.closing .dialog-inner p{animation:words-away .4s ease both}dialog.closing
 }
 @media(max-width:350px){.choices,.letters{gap:7px}.choice{font-size:13px}.scene h1{font-size:33px}.header-text{letter-spacing:0}}
 @media(prefers-reduced-motion:reduce){.mobile-bloom *{transition:none!important;animation:none!important}}
+
+/* Мобильный сад виден на всех этапах; затемнение сосредоточено под текстом. */
+@media(max-width:600px){
+ .garden-art{display:block;visibility:hidden;pointer-events:none}.mobile-garden{opacity:1;z-index:3}.mobile-bloom{filter:brightness(1.4) saturate(1.25)}.mobile-bloom.awake{filter:brightness(1.65) saturate(1.3)}.mobile-halo{opacity:.22}.mobile-bloom.awake .mobile-halo{opacity:.42}.atmosphere:before{opacity:.6}.atmosphere:after{z-index:2;background:radial-gradient(ellipse at 50% 45%,#10070b88 0%,#10070b44 35%,transparent 75%)}.garden-foreground{opacity:.28}.garden-shade{opacity:.35}
+ main{min-width:0}.scene{min-width:0;overflow-wrap:anywhere}.scene h1,.description,.hint,.gift-line,.status{max-width:100%;overflow-wrap:anywhere}.status{height:auto;min-height:22px}.choices,.letters{min-width:0}.choice{min-width:0;overflow-wrap:anywhere}.envelope{min-width:0}.dialog-inner p,.bloom-stage p,.bloom-stage h2{overflow-wrap:anywhere}.button{max-width:100%;white-space:normal;line-height:1.35}.button span{display:inline-block}.visual{max-width:100%}
+}
+@media(prefers-reduced-motion:reduce){.mobile-bloom,.mobile-bloom *{transition:none!important;animation:none!important}}
